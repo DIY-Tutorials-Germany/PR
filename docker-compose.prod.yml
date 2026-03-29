@@ -1,0 +1,47 @@
+services:
+  postgres:
+    restart: always
+    ports: []
+
+  redis:
+    restart: always
+    ports: []
+
+  backend:
+    restart: always
+    volumes:
+      - upload_data:/app/uploads
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  worker:
+    restart: always
+    volumes:
+      - upload_data:/app/uploads
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  frontend:
+    restart: always
+    volumes: []
+    command: npm run start
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  nginx:
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
