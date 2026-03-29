@@ -1,0 +1,31 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build backend image
+        run: docker build -t neurolytics-backend backend/
+
+      - name: Build frontend image
+        run: docker build -t neurolytics-frontend frontend/
+
+      # Placeholder: Push to container registry
+      # - name: Push to registry
+      #   run: |
+      #     docker tag neurolytics-backend $REGISTRY/neurolytics-backend:${{ github.sha }}
+      #     docker push $REGISTRY/neurolytics-backend:${{ github.sha }}
+
+      # Placeholder: Deploy to server
+      # - name: Deploy
+      #   run: |
+      #     ssh $DEPLOY_HOST "cd /opt/neurolytics && docker-compose pull && docker-compose up -d"
+
+      - name: Deploy status
+        run: echo "Deployment placeholder — configure registry and server details"
